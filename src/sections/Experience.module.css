@@ -1,0 +1,162 @@
+.section {
+  padding-top: var(--section-gap);
+}
+
+.timeline {
+  list-style: none;
+  position: relative;
+  border-top: 1px solid var(--color-text);
+}
+
+.entry {
+  position: relative;
+  display: grid;
+  grid-template-columns: 16px minmax(0, 1fr);
+  grid-template-areas:
+    "marker when"
+    "marker body";
+  column-gap: var(--space-5);
+  row-gap: var(--space-3);
+  padding: var(--space-7) 0;
+  border-bottom: 1px solid var(--color-border);
+}
+
+@media (min-width: 860px) {
+  .entry {
+    grid-template-columns: minmax(0, 3fr) 16px minmax(0, 8fr);
+    grid-template-areas: "when marker body";
+    column-gap: var(--space-7);
+  }
+}
+
+.when {
+  grid-area: when;
+}
+
+.period {
+  font-family: var(--font-heading);
+  font-weight: 700;
+  font-size: var(--text-base);
+}
+
+.location {
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+/* Vertical timeline rule with a square node per entry */
+.marker {
+  grid-area: marker;
+  position: relative;
+  justify-self: center;
+  width: 1px;
+  background: var(--color-border-strong);
+  margin-top: 6px;
+}
+
+/* Accent fill that grows down the rule as you scroll (see --fill in Experience.jsx) */
+.marker::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--color-accent);
+  transform: scaleY(var(--fill, 0));
+  transform-origin: top;
+}
+
+.marker::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 11px;
+  height: 11px;
+  transform: translateX(-50%);
+  background: var(--color-bg);
+  border: 2px solid var(--color-accent);
+  border-radius: 2px;
+  z-index: 1;
+  box-shadow: 0 0 0 5px color-mix(in srgb, var(--color-accent) 14%, transparent);
+}
+
+.entry:first-child .marker::before {
+  background: var(--color-accent);
+}
+
+.body {
+  grid-area: body;
+  display: grid;
+  gap: var(--space-3);
+}
+
+.role {
+  font-size: var(--text-lg);
+  letter-spacing: -0.02em;
+}
+
+.org {
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.points {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-2);
+  padding-left: 0;
+  list-style: none;
+  max-width: 62ch;
+}
+
+.points li {
+  position: relative;
+  padding-left: var(--space-5);
+}
+
+.points li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.8em;
+  width: 10px;
+  height: 1px;
+  background: var(--color-text-subtle);
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.tags {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+
+.tags li {
+  padding: 3px 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  font-size: var(--text-xs);
+  font-weight: 500;
+}
+
+.projectLink {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: 40px;
+  font-size: var(--text-sm);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.projectLink:hover {
+  color: var(--color-accent-text);
+}

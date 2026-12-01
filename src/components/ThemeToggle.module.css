@@ -1,0 +1,33 @@
+.toggle {
+  position: relative;
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  color: var(--color-text);
+  overflow: hidden;
+  transition: border-color var(--duration-fast) var(--ease-out);
+}
+
+.toggle:hover {
+  border-color: var(--color-text);
+}
+
+/* Both icons sit in the same spot; the inactive one rotates and fades out.
+   A small, meaningful cue that the theme changed. */
+.icon {
+  position: absolute;
+  inset: 0;
+  margin: auto;
+  transition:
+    transform var(--duration-base) var(--ease-out),
+    opacity var(--duration-base) var(--ease-out);
+}
+
+.hidden {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.6);
+}

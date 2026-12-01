@@ -1,0 +1,645 @@
+.preview {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: var(--radius-md);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  padding: 7% 8% 0;
+  isolation: isolate;
+}
+
+.hero {
+  aspect-ratio: 16 / 9;
+}
+
+.shot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.window {
+  align-self: end;
+  width: 100%;
+  height: 100%;
+  border: 1px solid var(--color-border);
+  border-bottom: 0;
+  border-radius: var(--radius-md) var(--radius-md) 0 0;
+  background: var(--color-surface);
+  box-shadow: var(--shadow-md);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition:
+    transform 500ms var(--ease-out),
+    box-shadow 500ms var(--ease-out);
+}
+
+.chrome {
+  display: flex;
+  gap: 5px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.chrome span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--color-border-strong);
+}
+
+.body {
+  position: relative;
+  flex: 1;
+  padding: 6%;
+  min-height: 0;
+  color: var(--color-accent);
+}
+
+.badge {
+  position: absolute;
+  top: var(--space-3);
+  left: var(--space-3);
+  z-index: 1;
+  padding: 3px 8px;
+  border-radius: var(--radius-sm);
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  color: var(--color-text-muted);
+  font-size: 0.6875rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+/* Shared primitives */
+.line {
+  display: block;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--color-border);
+}
+
+.strong {
+  background: var(--color-border-strong);
+}
+
+.miniRow {
+  display: flex;
+  gap: 6%;
+}
+
+.mini {
+  flex: 1;
+  height: 28px;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+  border: 1px solid var(--color-border);
+}
+
+/* Search */
+.search {
+  display: grid;
+  gap: 10px;
+}
+
+.searchBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  height: 28px;
+  padding: 0 10px;
+  border: 1px solid var(--color-accent);
+  border-radius: var(--radius-sm);
+  color: var(--color-accent);
+}
+
+.searchBar .line {
+  background: var(--color-border-strong);
+}
+
+.result {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.avatar {
+  width: 18px;
+  height: 18px;
+  border-radius: var(--radius-sm);
+  background: var(--color-accent-soft);
+  flex-shrink: 0;
+}
+
+.resultText {
+  flex: 1;
+  display: grid;
+  gap: 5px;
+}
+
+.tag {
+  width: 30px;
+  height: 12px;
+  border-radius: 2px;
+  background: var(--color-accent-soft);
+}
+
+/* Solar */
+.solar {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 8%;
+  height: 100%;
+}
+
+.form {
+  display: grid;
+  gap: 10px;
+  align-content: start;
+}
+
+.field {
+  display: grid;
+  gap: 5px;
+}
+
+.input {
+  height: 18px;
+  border: 1px solid var(--color-border);
+  border-radius: 3px;
+}
+
+.cta {
+  height: 18px;
+  border-radius: 3px;
+  background: var(--color-text);
+  width: 60%;
+}
+
+.panels {
+  display: grid;
+  grid-template-rows: 1fr auto;
+  gap: 10px;
+}
+
+.chartPanel {
+  display: flex;
+  align-items: end;
+  gap: 6%;
+  padding: 10px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.bar {
+  flex: 1;
+  border-radius: 2px 2px 0 0;
+  background: var(--color-accent);
+  opacity: 0.85;
+}
+
+.bar:nth-child(odd) {
+  opacity: 0.45;
+}
+
+/* Aero */
+.aero {
+  display: grid;
+  grid-template-columns: 3fr 2fr;
+  gap: 6%;
+  position: absolute;
+  inset: 0;
+  padding: 5%;
+  background: #141816;
+  color: #7fa2f2;
+}
+
+.aeroMain {
+  display: grid;
+  place-items: center;
+  border: 1px solid #2a302d;
+  border-radius: var(--radius-sm);
+}
+
+.aircraft {
+  width: 90%;
+}
+
+.aeroSide {
+  display: grid;
+  gap: 8px;
+}
+
+.spark {
+  width: 100%;
+  height: 100%;
+  border: 1px solid #2a302d;
+  border-radius: var(--radius-sm);
+  padding: 4px;
+}
+
+/* Wind */
+.wind {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 10px;
+  height: 100%;
+}
+
+.legend {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.key {
+  width: 12px;
+  height: 3px;
+  background: var(--color-accent);
+}
+
+.keyAlt {
+  background: var(--color-text);
+  margin-left: 8px;
+}
+
+.windChart {
+  width: 100%;
+  height: 100%;
+  color: var(--color-text);
+}
+
+.forecast {
+  stroke: var(--color-accent);
+}
+
+.actual {
+  stroke: var(--color-text);
+}
+
+/* IDS */
+.ids {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8%;
+  height: 100%;
+  align-items: center;
+}
+
+.matrix {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3px;
+  aspect-ratio: 1;
+}
+
+.cell {
+  border-radius: 2px;
+  background: var(--color-accent-soft);
+}
+
+.cell[data-diag="true"] {
+  background: var(--color-accent);
+}
+
+.idsSide {
+  display: grid;
+  gap: 12px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  flex-shrink: 0;
+}
+
+.dot[data-kind="1"] {
+  background: var(--color-text);
+}
+
+/* Chain */
+.chain {
+  display: grid;
+  grid-template-columns: 3fr 1fr;
+  gap: 6%;
+  height: 100%;
+}
+
+.code {
+  margin: 0;
+  font-family: var(--font-mono);
+  font-size: clamp(7px, 1.1vw, 11px);
+  line-height: 1.6;
+  color: var(--color-text);
+  white-space: pre;
+  overflow: hidden;
+}
+
+.kw {
+  color: var(--color-accent);
+}
+
+.ty {
+  color: var(--color-success);
+}
+
+.blocks {
+  display: grid;
+  gap: 10px;
+  align-content: center;
+}
+
+.block {
+  height: 26px;
+  border: 1px solid var(--color-accent);
+  border-radius: 3px;
+  position: relative;
+}
+
+.block + .block::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -11px;
+  height: 10px;
+  border-left: 1px solid var(--color-accent);
+}
+
+.generic {
+  height: 100%;
+  border-radius: var(--radius-sm);
+  background: var(--color-surface-muted);
+}
+
+/* ------------------------------------------------------------------
+   Living previews. Each mockup plays a short loop that shows what the
+   interface *does* (typing a search, drawing a chart...). Loops only run
+   while the preview is on screen (data-live) and never under reduced
+   motion, where the mockup simply shows its finished state.
+   ------------------------------------------------------------------ */
+
+.preview {
+  /* subtle accent wash that brightens on hover */
+  background:
+    radial-gradient(120% 80% at 100% 0%, color-mix(in srgb, var(--color-accent) 10%, transparent), transparent 60%),
+    var(--color-surface-muted);
+}
+
+.typed {
+  display: block;
+  height: 6px;
+  width: 38%;
+  border-radius: 2px;
+  background: var(--color-border-strong);
+}
+
+.cursor {
+  width: 1.5px;
+  height: 12px;
+  margin-left: -4px;
+  background: var(--color-accent);
+}
+
+.sweep,
+.scrub,
+.scan {
+  display: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .preview[data-live="false"] * {
+    animation-play-state: paused !important;
+  }
+
+  /* Search: query types out, results arrive one by one */
+  .typed {
+    animation: type 4.2s steps(14) infinite;
+  }
+  .cursor {
+    animation: caretBlink 0.9s steps(1) infinite;
+  }
+  .result {
+    animation: resultIn 4.2s var(--ease-out) infinite;
+    animation-delay: calc(var(--i) * 140ms);
+  }
+
+  /* Solar: bars grow in sequence, then settle */
+  .bar {
+    transform-origin: bottom;
+    animation: grow 3.6s var(--ease-out) infinite;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+
+  /* Aero: radar sweep over the aircraft, telemetry lines stream */
+  .aeroMain {
+    position: relative;
+    overflow: hidden;
+  }
+  .sweep {
+    display: block;
+    position: absolute;
+    inset: -40%;
+    background: conic-gradient(from 0deg, transparent 0deg 300deg, rgb(127 162 242 / 0.35) 360deg);
+    animation: spin360 3.2s linear infinite;
+  }
+  .spark path {
+    stroke-dasharray: 6 4;
+    animation: stream 1.6s linear infinite;
+    animation-delay: calc(var(--i) * -0.4s);
+  }
+
+  /* Wind: both series draw across, a scrub line follows */
+  .drawGroup {
+    animation: draw 4.5s var(--ease-out) infinite;
+  }
+  .scrub {
+    display: block;
+    stroke: var(--color-accent);
+    stroke-width: 1;
+    stroke-dasharray: 2 3;
+    animation: scrub 4.5s var(--ease-out) infinite;
+  }
+
+  /* IDS: matrix cells light up in a wave */
+  .cell {
+    animation: cellPulse 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 90ms);
+  }
+  .row {
+    animation: rowFlag 2.8s ease-in-out infinite;
+    animation-delay: calc(var(--i) * 350ms);
+  }
+
+  /* Chain: a highlight scans the contract while blocks get mined */
+  .code {
+    position: relative;
+  }
+  .scan {
+    display: block;
+    position: absolute;
+    left: -4px;
+    right: 0;
+    height: 1.6em;
+    background: color-mix(in srgb, var(--color-accent) 12%, transparent);
+    border-left: 2px solid var(--color-accent);
+    animation: scan 4s steps(8) infinite;
+  }
+  .block {
+    animation: mine 4s var(--ease-out) infinite;
+    animation-delay: calc(var(--i) * 450ms);
+  }
+}
+
+@keyframes type {
+  0% {
+    width: 0;
+  }
+  45%,
+  100% {
+    width: 38%;
+  }
+}
+
+@keyframes caretBlink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes resultIn {
+  0%,
+  30% {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  42%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+@keyframes grow {
+  0% {
+    transform: scaleY(0.05);
+  }
+  35%,
+  85% {
+    transform: scaleY(1);
+  }
+  100% {
+    transform: scaleY(0.05);
+  }
+}
+
+@keyframes spin360 {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes stream {
+  to {
+    stroke-dashoffset: -20;
+  }
+}
+
+@keyframes draw {
+  0% {
+    clip-path: inset(0 100% 0 0);
+  }
+  60%,
+  90% {
+    clip-path: inset(0 0 0 0);
+  }
+  100% {
+    clip-path: inset(0 0 0 0);
+    opacity: 0;
+  }
+}
+
+@keyframes scrub {
+  0% {
+    transform: translateX(0);
+    opacity: 1;
+  }
+  60% {
+    transform: translateX(300px);
+    opacity: 1;
+  }
+  61%,
+  100% {
+    transform: translateX(300px);
+    opacity: 0;
+  }
+}
+
+@keyframes cellPulse {
+  0%,
+  100% {
+    filter: none;
+    transform: none;
+  }
+  50% {
+    filter: brightness(0.85) saturate(1.6);
+    transform: scale(0.88);
+  }
+}
+
+@keyframes rowFlag {
+  0%,
+  60%,
+  100% {
+    opacity: 1;
+  }
+  30% {
+    opacity: 0.35;
+  }
+}
+
+@keyframes scan {
+  from {
+    top: 0;
+  }
+  to {
+    top: 100%;
+  }
+}
+
+@keyframes mine {
+  0%,
+  10% {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  25%,
+  85% {
+    opacity: 1;
+    transform: none;
+    background: color-mix(in srgb, var(--color-accent) 14%, transparent);
+  }
+  100% {
+    opacity: 0;
+  }
+}

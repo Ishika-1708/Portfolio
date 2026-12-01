@@ -1,0 +1,129 @@
+/*
+ * Design tokens. Every colour, size and duration used in the UI comes from here.
+ * Components read semantic tokens (--color-bg, --color-text...) and never raw hex values,
+ * so the dark theme only has to redefine this file's semantic layer.
+ */
+
+:root {
+  /* Raw palette (from the brief) */
+  --palette-paper: #f5f3ee;
+  --palette-ink: #171918;
+  --palette-blue: #356ae6;
+  --palette-grey: #858780;
+  --palette-line: #dedcd5;
+  --palette-white: #ffffff;
+
+  /* Semantic colours: light theme (default) */
+  --color-bg: var(--palette-paper);
+  --color-surface: var(--palette-white);
+  --color-surface-muted: #edeae3;
+  --color-text: var(--palette-ink);
+  /* #858780 is the brand grey; on paper it is ~3.4:1, so body-size muted text uses a darker step. */
+  --color-text-muted: #5f615b;
+  --color-text-subtle: var(--palette-grey);
+  --color-border: var(--palette-line);
+  --color-border-strong: #c9c6bd;
+  --color-accent: var(--palette-blue);
+  --color-accent-hover: #2856c4;
+  --color-accent-soft: #e3eafb;
+  /* #356AE6 is 4.35:1 on paper; small accent text uses this slightly deeper step (5.4:1). */
+  --color-accent-text: #2a5bd0;
+  --color-on-accent: var(--palette-white);
+  --color-danger: #b3261e;
+  --color-success: #1f7a4d;
+  --color-focus: var(--palette-blue);
+  --color-overlay: rgb(23 25 24 / 0.42);
+  --color-terminal-bg: #171918;
+  --color-terminal-text: #e9e7e1;
+  --color-terminal-muted: #9a9c95;
+  --color-terminal-accent: #7fa2f2;
+
+  /* Typography */
+  --font-heading: "Manrope Variable", "Manrope", system-ui, sans-serif;
+  --font-body: "Inter Variable", "Inter", system-ui, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Code", "Roboto Mono", Menlo, monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.125rem;
+  --text-lg: 1.375rem;
+  --text-xl: clamp(1.5rem, 1.2rem + 1.2vw, 2rem);
+  --text-2xl: clamp(2rem, 1.4rem + 2.4vw, 3rem);
+  --text-display: clamp(2.6rem, 1.2rem + 5.4vw, 5.75rem);
+
+  --leading-tight: 1.04;
+  --leading-snug: 1.25;
+  --leading-body: 1.6;
+  --tracking-tight: -0.035em;
+  --tracking-label: 0.08em;
+
+  /* Spacing scale (4px base) */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 4rem;
+  --space-9: 6rem;
+  --space-10: 8rem;
+  --section-gap: clamp(5rem, 3rem + 6vw, 9rem);
+
+  /* Layout */
+  --container: 1200px;
+  --container-narrow: 760px;
+  --gutter: clamp(1rem, 0.5rem + 2.5vw, 2.5rem);
+  --nav-height: 68px;
+
+  /* Shape: rectangular with a subtle radius. No pills anywhere. */
+  --radius-sm: 4px;
+  --radius-md: 6px;
+  --radius-lg: 10px;
+
+  --shadow-sm: 0 1px 2px rgb(23 25 24 / 0.06);
+  --shadow-md: 0 6px 24px -8px rgb(23 25 24 / 0.16);
+  --shadow-lg: 0 24px 64px -24px rgb(23 25 24 / 0.32);
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 140ms;
+  --duration-base: 220ms;
+
+  color-scheme: light;
+}
+
+:root[data-theme="dark"] {
+  --color-bg: #121413;
+  --color-surface: #1b1e1c;
+  --color-surface-muted: #222523;
+  --color-text: #eceae4;
+  --color-text-muted: #aeb0a9;
+  --color-text-subtle: #858780;
+  --color-border: #2d302e;
+  --color-border-strong: #3d413e;
+  --color-accent: #6b93f0;
+  --color-accent-hover: #8aaaf4;
+  --color-accent-soft: #1d2740;
+  --color-accent-text: #8aaaf4;
+  --color-on-accent: #0f1110;
+  --color-danger: #f08a80;
+  --color-success: #6cc79a;
+  --color-focus: #8aaaf4;
+  --color-overlay: rgb(0 0 0 / 0.6);
+  --color-terminal-bg: #0b0c0c;
+
+  --shadow-sm: 0 1px 2px rgb(0 0 0 / 0.4);
+  --shadow-md: 0 6px 24px -8px rgb(0 0 0 / 0.6);
+  --shadow-lg: 0 24px 64px -24px rgb(0 0 0 / 0.8);
+
+  color-scheme: dark;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+  }
+}

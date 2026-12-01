@@ -1,0 +1,82 @@
+.wrap {
+  overflow: clip;
+  padding-block: var(--space-6);
+}
+
+.band {
+  position: relative;
+  transform: rotate(-1.6deg);
+  background: var(--color-text);
+  color: var(--color-bg);
+  border-block: 1px solid var(--color-text);
+  overflow: hidden;
+  /* bleed past the viewport edges so the rotated band has no visible ends */
+  margin-inline: -2vw;
+}
+
+.inner {
+  display: flex;
+  width: max-content;
+}
+
+.track {
+  list-style: none;
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: var(--space-4) 0;
+}
+
+.track li {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-right: var(--space-6);
+  font-family: var(--font-heading);
+  font-size: clamp(1.4rem, 1rem + 1.6vw, 2.4rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  white-space: nowrap;
+}
+
+/* Alternate items are dimmed (a text stroke would show the variable font's overlapping contours) */
+.outline {
+  color: color-mix(in srgb, var(--color-bg) 66%, transparent);
+}
+
+.sep {
+  width: 10px;
+  height: 10px;
+  background: var(--palette-blue);
+  transform: rotate(45deg);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .inner {
+    animation: marquee 38s linear infinite;
+  }
+
+  .band:hover .inner {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .inner {
+    width: auto;
+  }
+  .track {
+    flex-wrap: wrap;
+    justify-content: center;
+    padding-inline: var(--gutter);
+  }
+  .track[aria-hidden] {
+    display: none;
+  }
+}
