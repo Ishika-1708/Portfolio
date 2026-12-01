@@ -88,6 +88,9 @@ All of these are pure CSS or small hooks, with no animation library. Each one sw
 
 Vercel: import the repo, framework "Vite", add the env vars. `vercel.json` handles SPA routing.
 Netlify: build `npm run build`, publish `dist`. `public/_redirects` handles SPA routing.
+Cloudflare Workers: [`wrangler.jsonc`](./wrangler.jsonc) serves the Vite build from `dist` and routes SPA paths to `index.html`. The GitHub Actions workflow deploys automatically whenever a commit is pushed to `main`.
+
+To enable Cloudflare deploys, add `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` under the repository's **Settings → Secrets and variables → Actions**. The API token needs permission to edit Workers. The first successful workflow creates the `ishika-shukla-portfolio` Worker; attach your website's domain to it in the Cloudflare dashboard if needed.
 
 `npm run images` regenerates the favicon PNGs and `og-image.png` (needs Playwright installed).
 
