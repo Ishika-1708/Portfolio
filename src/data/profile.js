@@ -21,7 +21,7 @@ export const profile = {
   photoAlt: "Portrait of Ishika Shukla",
 
   /** Place the PDF at /public/Ishika-Shukla-Resume.pdf and set the path. */
-  resumeUrl: "/public/Ishika-Shukla-Resume.pdf", // e.g. "/Ishika-Shukla-Resume.pdf"
+  resumeUrl: "/Ishika-Shukla-Resume.pdf",
 
   email: "ishika08.shukla@gmail.com", // e.g. "name@domain.com"
   linkedin:" www.linkedin.com/in/ishika-shukla-a687a4329",
