@@ -17,11 +17,11 @@ export const profile = {
   study: "Third-year Artificial Intelligence and Data Science student",
 
   /** Place the real photo at /public/images/ishika.jpg (portrait, 4:5) and set the path. */
-  photo: "/public/images/", // e.g. "/images/ishika.jpg"
+  photo: "/public/images/ishika.jpeg", // e.g. "/images/ishika.jpg"
   photoAlt: "Portrait of Ishika Shukla",
 
   /** Place the PDF at /public/Ishika-Shukla-Resume.pdf and set the path. */
-  resumeUrl: null, // e.g. "/Ishika-Shukla-Resume.pdf"
+  resumeUrl: /public/Ishika-Shukla-Resume.pdf, // e.g. "/Ishika-Shukla-Resume.pdf"
 
   email: "ishika08.shukla@gmail.com", // e.g. "name@domain.com"
   linkedin:" www.linkedin.com/in/ishika-shukla-a687a4329",
