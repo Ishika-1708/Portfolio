@@ -41,7 +41,7 @@ Nothing personal has been invented. Anything not supplied yet shows as a clearly
 
 | What | Where |
 | --- | --- |
-| Profile photo | Put it at `public/images/ishika.jpg` (portrait, 4:5, ~1200px tall), set `photo` in `src/data/profile.js` |
+| Profile photo | Put it at `public/ishika.jpeg` (portrait, 4:5, ~1200px tall), set `photo` in `src/data/profile.js` |
 | Resume | Put it at `public/Ishika-Shukla-Resume.pdf`, set `resumeUrl` |
 | Email, LinkedIn, institution | `src/data/profile.js` |
 | Elexon internship role, organization, dates | `src/data/experience.js` (`elexon` entry) |

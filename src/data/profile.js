@@ -16,8 +16,8 @@ export const profile = {
     "I'm Ishika, a frontend developer and AI & Data Science student who enjoys creating clean, responsive and interactive web applications.",
   study: "Third-year Artificial Intelligence and Data Science student",
 
-  /** Place the real photo at /public/images/ishika.jpg (portrait, 4:5) and set the path. */
-  photo: "/public/images/ishika.jpeg", // e.g. "/images/ishika.jpg"
+  /** Place the real photo at /public/ishika.jpeg and set the path. */
+  photo: "/ishika.jpeg",
   photoAlt: "Portrait of Ishika Shukla",
 
   /** Place the PDF at /public/Ishika-Shukla-Resume.pdf and set the path. */
