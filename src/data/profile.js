@@ -21,7 +21,7 @@ export const profile = {
   photoAlt: "Portrait of Ishika Shukla",
 
   /** Place the PDF at /public/Ishika-Shukla-Resume.pdf and set the path. */
-  resumeUrl: /public/Ishika-Shukla-Resume.pdf, // e.g. "/Ishika-Shukla-Resume.pdf"
+  resumeUrl: "/public/Ishika-Shukla-Resume.pdf", // e.g. "/Ishika-Shukla-Resume.pdf"
 
   email: "ishika08.shukla@gmail.com", // e.g. "name@domain.com"
   linkedin:" www.linkedin.com/in/ishika-shukla-a687a4329",
@@ -29,7 +29,7 @@ export const profile = {
   githubHandle: "Ishika-1708",
 
   /** Institution name for the About section. */
-  institution: null,
+  institution: "Vishwakarma Institute of Technology, Pune",
 };
 
 /**
